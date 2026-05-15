@@ -4,7 +4,7 @@ from torch.utils.data import Dataset
 
 class BilingualDataset(Dataset):
     
-    def __init__(self, ds, tokenizer_src, tokenizer_tgt, src_lang, tgt_lang, seq_len    ) -> None:
+    def __init__(self, ds, tokenizer_src, tokenizer_tgt, src_lang, tgt_lang, seq_Len    ) -> None:
         super().__init__()
         
         self.ds = ds
@@ -28,8 +28,8 @@ class BilingualDataset(Dataset):
         enc_input_tokens = self.tokenizer_src.encode(src_text).ids
         dec_input_tokens = self.tokenizer_tgt.encode(tgt_text).ids
         
-        enc_num_padding_tokens = self.seq_len - len(enc_input_tokens) - 2
-        dec_num_padding_tokens = self.seq_len - len(dec_input_tokens) - 1
+        enc_num_padding_tokens = self.seq_Len - len(enc_input_tokens) - 2
+        dec_num_padding_tokens = self.seq_Len - len(dec_input_tokens) - 1
         
         if enc_num_padding_tokens < 0 or dec_num_padding_tokens < 0:
             raise ValueError('Sentence is too long')
@@ -60,9 +60,9 @@ class BilingualDataset(Dataset):
             ]
         ) 
         
-        assert encoder_input.size(0) == self.seq_len
-        assert decoder_input.size(0) == self.seq_len
-        assert label.size(0) == self.seq_len
+        assert encoder_input.size(0) == self.seq_Len
+        assert decoder_input.size(0) == self.seq_Len
+        assert label.size(0) == self.seq_Len
         
         return {
             "encoder_input" : encoder_input,

@@ -42,8 +42,8 @@ def get_ds(config):
     val_ds_size = len(ds_raw) - train_ds_size
     train_ds_raw, val_ds_raw = random_split(ds_raw, [train_ds_size, val_ds_size])
     
-    train_ds = BilingualDataset(train_ds_raw, tokenizer_src, tokenizer_tgt, config["lang_src"], config["lang_tgt"], config["seq_len"])
-    val_ds = BilingualDataset(val_ds_raw, tokenizer_src, tokenizer_tgt, config["lang_src"], config["lang_tgt"], config["seq_len"])
+    train_ds = BilingualDataset(train_ds_raw, tokenizer_src, tokenizer_tgt, config["lang_src"], config["lang_tgt"], config["seq_Len"])
+    val_ds = BilingualDataset(val_ds_raw, tokenizer_src, tokenizer_tgt, config["lang_src"], config["lang_tgt"], config["seq_Len"])
     
     max_len_src = 0
     max_len_tgt = 0
@@ -62,6 +62,6 @@ def get_ds(config):
     return train_dataloader, val_dataloader, tokenizer_src, tokenizer_tgt
 
 def get_model(config, vocal_src_len, vocal_tgt_len):
-    model = build_transformer(vocal_src_len, vocal_tgt_len, config['seq_len'], config['seq_len'], config['d_model'])
+    model = build_transformer(vocal_src_len, vocal_tgt_len, config['seq_Len'], config['seq_Len'], config['d_model'])
     return model
     
