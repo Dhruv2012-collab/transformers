@@ -262,7 +262,9 @@ def build_transformer(src_vocal_size: int, tgt_vocab_size: int, src_seq_len: int
         if p.dim() > 1:
             nn.init.xavier_uniform(p)
     
-    return transformer
+    return transformer   
+
+
 
         
     
